@@ -16,3 +16,7 @@ labra.ui | Käyttöliittymä pääikkuna
 barcode.py | Code128B viivakoodien tarkistus ja muodostaminen
 identityCheck2.py | Henkilötunnusten tarkistus ja iän laskenta
 sound.py | Sovelluksen äänet 
+dataBase.py | Tietokantayhteydet
+
+## Tarvittavat kirjastot
+Sovellus käyttää sekä Pythonin sisäisiä kirjastoja että erikseen ladattavia ulkoisia kirjastoja. Täerkaimmät ulkoiset kirjastot ovat `PyGt6`
