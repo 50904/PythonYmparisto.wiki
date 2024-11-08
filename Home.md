@@ -1,1 +1,18 @@
-![Code 128B viivakoodi](https://github.com/50904/PythonYmparisto/blob/development/docs/pictures/Viivakoodi128B.drawio.png)Welcome to the PythonYmparisto wiki!
+![Code 128B viivakoodi](https://github.com/50904/PythonYmparisto/blob/development/docs/pictures/Viivakoodi128B.drawio.png)
+
+# Näytteenottosovelluksen suunnittelu ja toteutus
+
+Tässä harjoituksessa luodaan sovellus, jonka avulla lääkäri voi kirjoittaa lähetteen laboratoriotutkimukseen.
+Laboratoriohoitaja taas käyttää sovellusta asiakkaan tietojen hakemiseen ja näytepakkausten viivakoodietikettien tulostamiseen.
+
+## Sovelluksen ohjelmointi
+Sovellus toteutetaan **Python**-ohjelmointikielellä. Tietokantana, johon asiakkaan ja tutkimuksen tiedot tallennetaan, 
+toimii **PostgreSQL**-palvelin. Käyttöliittymä toteutetaan **Qt**:n työkaluilla. Sovelluksen moduulien nimet ja käyttötarkoitukset ilmenevät seuraavasta taulukosta: 
+
+| Moduulin nimi | Käyttötarkoitus | 
+|---|---|
+main.py | sovelluksen pääohjelma
+labra.ui | Käyttöliittymä pääikkuna
+barcode.py | Code128B viivakoodien tarkistus ja muodostaminen
+identityCheck2.py | Henkilötunnusten tarkistus ja iän laskenta
+sound.py | Sovelluksen äänet 
