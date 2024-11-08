@@ -35,3 +35,4 @@ Seuraavassa taulukossa on joitakin sivustoja ja repositorioita, joista löytyy t
 | Linkki | Sisältö | 
 |---|---|
 https://www.riverbankcomputing.com/software/pyqt/ | PyQt:n viralliset sivut
+https://www.riverbankcomputing.com/software/pyqt/ |
