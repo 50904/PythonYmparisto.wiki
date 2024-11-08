@@ -24,6 +24,6 @@ Kirjastojen ja moduulien riippuvuudet ilmenevät seuraavasta kaaviosta. Vihreä 
 
 
 ## Tarvittavat kirjastot
-Sovellus käyttää sekä Pythonin sisäisiä kirjastoja että erikseen ladattavia ulkoisia kirjastoja. Täerkaimmät ulkoiset kirjastot ovat `PyGt6`
+Sovellus käyttää sekä Pythonin sisäisiä kirjastoja että erikseen ladattavia ulkoisia kirjastoja. Täerkaimmät ulkoiset kirjastot ovat `PyQt6`
 
 > :reminder_ribbon: Muista aina kun lisäät ulkoisen kirjaston `pip install`-komennolla, päivittää myös `requirements.txt` tiedosto komennolla `pip freeze` `> requirements.txt`.
