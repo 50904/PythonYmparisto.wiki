@@ -35,4 +35,4 @@ Seuraavassa taulukossa on joitakin sivustoja ja repositorioita, joista löytyy t
 | Linkki | Sisältö | 
 |---|---|
 https://www.riverbankcomputing.com/software/pyqt/ | PyQt6:n viralliset sivut
-https://www.riverbankcomputing.com/software/pyqt/ |
+https://www.riverbankcomputing.com/software/pyqt/ | Harjoitus, jossa metsästysseuralle rakennettiin PyQt-sovellus ja tietokantayhteys
