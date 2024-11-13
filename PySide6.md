@@ -58,7 +58,13 @@ window.setWindowTitle('TÄMÄ ON PÄÄIKKUNA')
 # Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
 label = window.findChild(QtWidgets.QLabel, 'label')
 
+
+# Muutetaan label-elementtin sisältö
+# Luodaan osoitin sovelluksen tilariville 
 statusBar = window.findChild(QtWidgets.QStatusBar, 'statusbar')
+
+# Kirjoitetaan teksti tilariville ja pidetään se näkyvissä koko ajan (-1)
+
 statusBar.showMessage('Kaikki hyvin', -1)
 label.setText('Muutettu tekstiä')
 
