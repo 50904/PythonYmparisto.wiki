@@ -137,3 +137,41 @@ class Ui_MainWindow(object):
 
 Koodissa määritellään elementtien tyypit ja nimet sekä niiden sijainti tulevassa ikkunaobjektissa. Esim. `self.pushButton.setGeometry(QRect(130, 10, 75, 23))` määrittelee painikkeen sijainnin: vasemman yläluokan koordinaatit ikkunassa ovat x: 130 px, Y: 10 px, leveys 75 px ja korkeus 23 px.
 Määritykset tallentuvat luokkaan, jossa on metodi `setupUi`, joka mahdollistaa elementtien käsittelyn. Varsinainen pääohjelma perii tämän luokan ja kutsuu `setupUi`-metodia
+
+Varsianisessa pääohjelmassa luodaan ikkunaolio, sen tekemiseen tehdään uusi luokka, joka perii sekä `QMainWindow` että edellisen koodin `Ui_MainWindow` luokat. Tämän luokan konstruktori kutsuu sitten `setupUi`-metodia. pääohjelma luo sovelluksen `QApplication`-luokasta. Ikkuna on muistettava tehdä näkyväksi, koska Qt:ssa ikkunat ovat oletuksena piilotettuja (hidden). Koodi päättyy tapahtumankäsittelijän (event loop / event handler) käynnistämisestä.
+
+```python
+# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
+# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (MainWindow.py)
+# =====================================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Polkumääritykset
+import sys # Käynnistysargumentit
+
+from PySide6 import QtWidgets 
+from MainWindow import Ui_MainWindow
+
+# Määritellään luokka joka perii QMainWindow- ja Ui_
+class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+    """A class for creating main window for the application"""
+
+    # Määritellään oliomuodostin ja kutsutaan yliluokkien muodostimia
+    def __init__(self):
+        super().__init__()
+
+        # Kutsutaan käyttöliittymän muodostusmetodia setupUi
+        self.setupUi(self)
+
+# Luodaan sovellus
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynnistetään sovellus ja tapahtumienkäsittelijä
+app.exec()
+
+```
