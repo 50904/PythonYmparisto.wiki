@@ -85,5 +85,6 @@ label = window.findChild(QtWidgets.QLabel, 'label')
 if label != None:
 
     # Muutetaan label-elementtin sisältö
+      label.setText('Muutettu tekstiä')
     # Luodaan osoitin sovelluksen tilariville 
 ```
