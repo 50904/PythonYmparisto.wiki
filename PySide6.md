@@ -75,7 +75,7 @@ window.show()
 # Python 2 sovelluksissa komento on app.exec_(), tuettu edelleen
 app.exec()
 ```
->:warning: Jos VisualStudio Codessa on koodi analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käyttöstä, koodi toimii. Jos tarkoitus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä.
+>:warning: Jos VisualStudio Codessa on koodi analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käyttöstä, koodi toimii. Jos tarkoitus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä. Asetus löytyy: `Extensions-Pylance-Manage-python>Analysis: TypeCheckingMode`
 
 ```python
 # Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
@@ -86,5 +86,10 @@ if label != None:
 
     # Muutetaan label-elementtin sisältö
       label.setText('Muutettu tekstiä')
-    # Luodaan osoitin sovelluksen tilariville 
 ```
+
+## Python-tiedostoksi käännetty käyttöliittymä
+Joskus on helpompaa käsitellä käyttöliittymäelementtejä suoraan Python-objekteina. Käyttöliittymätiedosto konvertoidaan komennolla `pyside6-uic mainWindow.ui -o ui_MainWindow.py`. Konvertoidun tiedoston alku näyttää seuraavalta:
+```python
+
+
