@@ -34,5 +34,6 @@ Seuraavassa taulukossa on joitakin sivustoja ja repositorioita, joista löytyy t
 
 | Linkki | Sisältö | 
 |---|---|
+https://doc.qt.io/qtforpython-6/ | PySide6:n viralliset wiki sivut
 https://www.riverbankcomputing.com/software/pyqt/ | PyQt6:n viralliset sivut
 https://www.riverbankcomputing.com/software/pyqt/ | Harjoitus, jossa metsästysseuralle rakennettiin PyQt-sovellus ja tietokantayhteys
