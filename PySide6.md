@@ -4,7 +4,7 @@ Qt-yhtiö julkaisee Python-pohjaisten Qt-sovellusten luontia varten PySide-kirja
 ## Käyttöliittymäntiedostot
 Sovellus voi käyttää käyttöliittymätiedostoa käyttöliittymän piirtämiseen tai käyttöliittymätiedostoa voidaan kääntää Python-koodiksi, jossa elementit ovat suoraan käytettävissä ja suurin osa IntelliSense- ohjeista on ohjelmoijan käytettävissä.
 
-Seuraavassa esimerkissä on yksinkertainen käyttöliittymän `.ui`-kuvaustiedosto:
+Seuraavassa esimerkissä on yksinkertainen käyttöliittymän `.ui`-kuvaustiedoston alku:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -24,4 +24,48 @@ Seuraavassa esimerkissä on yksinkertainen käyttöliittymän `.ui`-kuvaustiedos
   </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QLineEdit" name="lineEdit">
+```
+Käyttöliittymä koostuu ikkunoista, joiden sisällä on ns. vimpaimia (widget). Koodissa on määritelty sovelluksen pääikkuna (MainWindow) ja sen sisällä oleva tekstiruutu. Qt:ssa niitä kutsutaan QLineEdit-elementeiksi. Elementille on annettu nimeksi `lineEdit`.
+
+Käyttöliittymätiedoston avulla voidaan luoda sovellus seuraavaan koodin avulla:
+
+```python
+# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
+# ================================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Tarvitaan mm. hakemistopolkujen käsittelyyn
+import sys # Tarvitaan sovelluksen arqumenttien käsittelyyn
+from PySide6 import QtCore, QtGui, QtWidgets # Tärkeimmät Qt:n moduulit
+from PySide6.QtUiTools import QUiLoader # Tarvitaan käyttöliittymätiedoston lataaminen
+
+# KÄYTTÖLIITTYMÄN LUOMINEN
+# ------------------------
+
+# Luodaan käyttöliittymätiedoston lataajaobjekti QUiLoader-luokasta
+loader = QUiLoader()
+
+# Määritellään sovellusobjekti
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan pääikkunan objekti ui-tiedoston perusteella, pääikkunalla ei ole isäntäobjektia
+window = loader.load("mainWindow.ui", None)
+
+# Asetetaan pääikkunan nimi
+window.setWindowTitle('TÄMÄ ON PÄÄIKKUNA')
+
+# Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
+label = window.findChild(QtWidgets.QLabel, 'label')
+
+statusBar = window.findChild(QtWidgets.QStatusBar, 'statusbar')
+statusBar.showMessage('Kaikki hyvin', -1)
+label.setText('Muutettu tekstiä')
+
+# Määritellään ikkuna näkyväksi, oletuksena kaikki ikkunat ovat piilotettuja
+window.show()
+
+# Ajetaan sovellus, tämä luo tapahtumakäsittelyn (event loop)
+# Python 2 sovelluksissa komento on app.exec_(), tuettu edelleen
+app.exec()
 ```
