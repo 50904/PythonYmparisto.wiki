@@ -269,4 +269,59 @@ class Ui_MainWindow(object):
     # retranslateUi
 
 ```
+## Koodin suojaaminen ylikirjoittamiselta
+Kun käytetään Python-koodiksi käännettyjä `.ui` tiedostoja vaarana on se, että oma koodi tulee ylikirjoitetuksi aina käyttöliittymä päivitetään. 
+VisualStudio Code - laajennus `Qt for python` luo aina uuden python-käyttöliittymän, kun `.ui` -tiedosto tallennetaan QtDesignerissa. Tästä syystä oma koodi ja automaattisesti luotu koodi kannattaa eriyttää. Seuraavassa esimerkissä näin on tehty:
 
+```python
+# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
+# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (MainWindow.py)
+# =====================================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Polkumääritykset
+import sys # Käynnistysargumentit
+
+from PySide6 import QtWidgets # Qt-vimpaimet
+from mainWindow_ui import Ui_MainWindow # Käännetyn käyttöliittymän luokka
+
+# Määritellään luokka joka perii QMainWindow- ja Ui_
+class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+    """A class for creating main window for the application"""
+
+    # Määritellään oliomuodostin ja kutsutaan yliluokkien muodostimia
+    def __init__(self):
+        super().__init__()
+
+
+        # Luodaan käyttöliittymä konvertoidun tiedoston perusteella MainWindown:n ui-ominaisuudeksi.
+        # Tämä suojaa lopun MainWindow-olion ylikirjoitukselta, kun ui-tiedostoa päivitetään
+        self.ui = Ui_MainWindow()
+
+        # Kutsutaan käyttöliittymän muodostusmetodia setupUi
+        self.ui.setupUi(self)
+
+        # OHJELMOIDUT SIGNAALIT
+        # ---------------------
+
+        # Kun Tulosta painiketta on klikattu, kutsutaan updatePrintedLabel-metodia 
+        self.ui.tulostaPushButton.clicked.connect(self.updatePrintedLabel)
+
+
+
+    # Muutetaan tulostettuLabel:n sisältö: teksti ja väri
+    def updatePrintedLabel(self):
+        self.ui.tulostettuLabel.setText('Tulostettu')
+        self.ui.tulostettuLabel.setStyleSheet(u"color: rgb(0, 255, 0)")
+# Luodaan sovellus
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynnistetään sovellus ja tapahtumienkäsittelijä
+app.exec()
+    
+```
