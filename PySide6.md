@@ -308,7 +308,8 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         # Kun Tulosta painiketta on klikattu, kutsutaan updatePrintedLabel-metodia 
         self.ui.tulostaPushButton.clicked.connect(self.updatePrintedLabel)
 
-
+    # OHJELMOIDUT SLOTIT
+    # ------------------
 
     # Muutetaan tulostettuLabel:n sisältö: teksti ja väri
     def updatePrintedLabel(self):
