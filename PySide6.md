@@ -176,7 +176,7 @@ app.exec()
 
 ```
 
-Seuraavassa esimerkissä on kokonainen Pythoniksi käännetty käyttöliittymä, jossa on signal-slot-rakenne ja tyylimääritys sekä lisättyjä kommenneteja
+Seuraavassa esimerkissä on kokonainen Pythoniksi käännetty käyttöliittymä, jossa on signal-slot-rakenne ja tyylimääritys sekä lisättyjä kommentteja
 ```python
 # -*- coding: utf-8 -*-
 
