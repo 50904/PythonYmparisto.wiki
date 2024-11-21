@@ -3,7 +3,7 @@ Useimmat graafiset käyttöliittymät perustuvat Event Loop -malliin. Sovellukse
 
 ![Signal-Slot-edit](https://github.com/50904/PythonYmparisto/blob/dev-code128b/docs/pictures/SignalSlot.drawio.png)
 
-
+![Lamda välittäjänä signal-slot-rakenteessa](https://github.com/50904/PythonYmparisto/blob/dev-code128b/docs/pictures/SignalSlotLambda.drawio.png)
 
 # Define a signal rised by leaving firstNameLineEdit element alfter editing it
 self.firstNameLineEdit.editingFinished.connect(self.beautifyFirstName)
