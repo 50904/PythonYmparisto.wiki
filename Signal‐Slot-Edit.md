@@ -3,6 +3,7 @@ Useimmat graafiset käyttöliittymät perustuvat Event Loop -malliin. Sovellukse
 
 ```
 https://github.com/50904/PythonYmparisto/blob/dev-code128b/docs/pictures/SignalSlot.drawio.png
+
 ```
 
 # Define a signal rised by leaving firstNameLineEdit element alfter editing it
