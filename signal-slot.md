@@ -1,0 +1,1 @@
+https://github.com/50904/PythonYmparisto/blob/dev-code128b/docs/pictures/SignalSlot.drawio.png
